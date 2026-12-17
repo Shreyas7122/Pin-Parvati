@@ -27,7 +27,7 @@ export default function Header() {
   };
 
   const isAbout = location.pathname.includes('about');
-  const isJournal = !isAbout && !location.pathname.includes('writeup');
+  const isJournal = !isAbout;
 
   return (
     <header className="site-header">

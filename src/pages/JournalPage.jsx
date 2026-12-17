@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
-import { MapPin, Calendar, Compass, Edit3, ArrowRight, Mountain, Tag, Share2 } from 'lucide-react';
+import { MapPin, Compass, Mountain } from 'lucide-react';
 import { useStory } from '../context/StoryContext';
 import { assetUrl } from '../utils/assetUrl';
 
@@ -118,9 +117,6 @@ export default function JournalPage() {
           <div style={{ textAlign: 'center', padding: '60px 0' }}>
             <Mountain size={48} color="var(--muted)" style={{ margin: '0 auto 16px' }} />
             <p className="empty">The trail hasn't started yet — no sections created yet.</p>
-            <Link to="/writeup" className="btn btn-primary" style={{ marginTop: 12 }}>
-              <Edit3 size={16} /> Open Writeup Editor &amp; Add First Section
-            </Link>
           </div>
         ) : (
           sections.map((section, sIndex) => (

@@ -1,6 +1,4 @@
 export const initialStoryData = {
-  // Bump whenever the published story changes, so browsers drop their cached copy
-  contentVersion: "2026-11-26.2",
   siteTitle: "Pin Parvati Pass",
   siteSubtitle: "Himachal Pradesh, India",
   siteDescription: "A trail journal from the Pin Parvati Pass expedition — day-by-day notes, altitude, weather, and the photos that came with it.",
@@ -9,18 +7,6 @@ export const initialStoryData = {
     title: "Winter Arc Theme — The Late Night Project",
     url: "/Photos/The Late Night Project - Winter Arc Theme - (320 Kbps).mp3"
   },
-  presetPhotos: [
-    { name: "Bus to Mountains", url: "/Photos/Bus.jpeg", category: "Journey" },
-    { name: "Spiti Bike Ride", url: "/Photos/Spiti_Bike.jpg", category: "Origin" },
-    { name: "Discussion with Parents", url: "/Photos/Discussion_with_parents.jpg", category: "Preparation" },
-    { name: "Hike in Maharashtra", url: "/Photos/hike-in-maharashtra.jpeg", category: "Training" },
-    { name: "Preparation Shoes Test", url: "/assets/images/the-preparation/shoes.jpg", category: "Gear" },
-    { name: "The Decision Cover", url: "/assets/images/the-decision-pune/cover.jpg", category: "Covers" },
-    { name: "The Preparation Cover", url: "/assets/images/the-preparation/cover.jpg", category: "Covers" },
-    { name: "Chandigarh Cover", url: "/assets/images/chandigarh/cover.jpg", category: "Covers" },
-    { name: "Spiti 2025 Cover", url: "/assets/images/spiti-2025/cover.jpg", category: "Covers" },
-    { name: "Parvati Valley Mountains", url: "/Photos/Parvati_Valley_Kasol.jpg", category: "The Trailhead" }
-  ],
   sections: [
     {
       id: "sec-spiti-2025",
