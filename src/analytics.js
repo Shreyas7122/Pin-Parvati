@@ -1,6 +1,6 @@
 // Google Analytics 4. Only loads on the published site, so local previews
 // and testing never show up in the reports.
-const GA_ID = 'G-07S7K04QBC';
+const GA_ID = 'G-B2ZF6NKBJ1';
 const LIVE_HOST = 'shreyas7122.github.io';
 
 const enabled = typeof window !== 'undefined' && window.location.hostname === LIVE_HOST;
