@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { MapPin, Compass, Mountain } from 'lucide-react';
 import { useStory } from '../context/StoryContext';
 import { assetUrl } from '../utils/assetUrl';
+import { trackEvent } from '../analytics';
 
 export default function JournalPage() {
   const { storyData, setActiveLightboxImg } = useStory();
@@ -19,6 +20,19 @@ export default function JournalPage() {
     const offset = pillRect.left + pillRect.width / 2 - (navRect.left + navRect.width / 2);
     nav.scrollBy({ left: offset, behavior: 'smooth' });
   }, [activeSectionId]);
+
+  // Analytics: a chapter counts as read once it has stayed on screen for 5s,
+  // so scrolling fast past it (or a pill jump through it) doesn't count
+  const chaptersReadRef = useRef(new Set());
+  useEffect(() => {
+    if (!activeSectionId || chaptersReadRef.current.has(activeSectionId)) return;
+    const timer = setTimeout(() => {
+      chaptersReadRef.current.add(activeSectionId);
+      const section = (storyData.sections || []).find((s) => (s.slug || s.id) === activeSectionId);
+      trackEvent('chapter_view', { chapter_title: section?.title || activeSectionId });
+    }, 5000);
+    return () => clearTimeout(timer);
+  }, [activeSectionId, storyData]);
 
   useEffect(() => {
     const handleScroll = () => {
